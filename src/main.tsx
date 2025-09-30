@@ -1,0 +1,29 @@
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { Provider } from "react-redux"
+
+import { store } from "./app/store"
+import "./index.css"
+import { ThemeProvider } from "@mui/material"
+import { appTheme } from "./theme"
+import App from "./App"
+
+const container = document.getElementById("root")
+
+if (container) {
+  const root = createRoot(container)
+
+  root.render(
+    <StrictMode>
+      <ThemeProvider theme={appTheme}>
+        <Provider store={store}>
+          <App />
+        </Provider>
+      </ThemeProvider>
+    </StrictMode>,
+  )
+} else {
+  throw new Error(
+    "Root element with ID 'root' was not found in the document. Ensure there is a corresponding HTML element with the ID 'root' in your HTML file.",
+  )
+}
